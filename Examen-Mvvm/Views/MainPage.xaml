@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:Examen_Mvvm_AliciaPBarahona.ViewModels"
+             x:Class="Examen_Mvvm_AliciaPBarahona.Views.MainPage">
+    <ContentPage.BindingContext>
+    <viewModels:MainViewModel />
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label
+            Text="Cálculo de Descuentos"
+            FontSize="22"
+            HorizontalOptions="Center"
+            FontAttributes="Bold" />
+
+        <!-- Productos -->
+        <Entry
+            Placeholder="Producto 1"
+            Keyboard="Numeric"
+            Text="{Binding Producto1}" />
+
+        <Entry
+            Placeholder="Producto 2"
+            Keyboard="Numeric"
+            Text="{Binding Producto2}" />
+
+        <Entry
+            Placeholder="Producto 3"
+            Keyboard="Numeric"
+            Text="{Binding Producto3}" />
+
+        <!-- Resultados -->
+        <Entry
+            Placeholder="Subtotal"
+            Text="{Binding Subtotal}"
+            IsReadOnly="True" />
+
+        <Entry
+            Placeholder="Descuento aplicado"
+            Text="{Binding Descuento}"
+            IsReadOnly="True" />
+
+        <Entry
+            Placeholder="Total a pagar"
+            Text="{Binding TotalPagar}"
+            IsReadOnly="True" />
+
+        <!-- Botones -->
+        <Button
+            Text="Calcular"
+            Command="{Binding CalcularCommand}" />
+
+        <Button
+            Text="Limpiar"
+            Command="{Binding LimpiarCommand}"
+            BackgroundColor="LightGray" />
+
+    </VerticalStackLayout>
+</ScrollView>
+   
+</ContentPage>
